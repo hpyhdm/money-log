@@ -1,0 +1,107 @@
+@use 'sass:math';
+@use 'sass:map';
+@use 'sass:meta';
+@use 'variables' as vars;
+
+@function breakpoint($value) {
+  @if meta.type-of($value) == number {
+    @return $value;
+  }
+  @if not map.has-key(vars.$breakpoints, $value) {
+    @error 'Unknown breakpoint: #{$value}';
+  }
+  @return map.get(vars.$breakpoints, $value);
+}
+
+// 시작 너비는 포함하고 끝 너비는 제외합니다.
+@mixin media($from: false, $until: false, $and: false, $or: false, $etc: false, $media-type: all) {
+  $query: '#{$media-type}';
+  @if $from {
+    $query: '#{$query} and (min-width: #{breakpoint($from)})';
+  }
+  @if $until {
+    $query: '#{$query} and (width < #{breakpoint($until)})';
+  }
+  @if $and {
+    $query: '#{$query} and (#{$and})';
+  }
+  @if $or {
+    $query: '#{$query}, #{$media-type} and (#{$or})';
+  }
+  @if $etc {
+    $query: '#{$query} #{$etc}';
+  }
+  @media #{$query} {
+    @content;
+  }
+}
+
+// 디자인의 px 수치를 단위 없이 전달합니다.
+@mixin fontSize($font-size: vars.$fontSize-default, $line-height: null, $trim: false) {
+  $lh: 1.25;
+  @if $line-height != null {
+    $lh: math.div($line-height, $font-size);
+  }
+  font-size: math.div($font-size, vars.$fontSize-default) * 1rem;
+  line-height: $lh;
+  @if $trim {
+    position: relative;
+    top: math.div(1 - $lh, 2) * 1em;
+  }
+}
+
+@mixin ellipsis($lines: 1, $font-size: null, $lh: null) {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  @if $lines and $lines > 1 {
+    display: -webkit-box;
+    -webkit-line-clamp: $lines;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    @if $font-size and $lh {
+      line-height: math.div($lh, $font-size);
+    }
+  } @else {
+    display: block;
+    white-space: nowrap;
+  }
+}
+
+@mixin wordBreak {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+
+@mixin flex($justify: flex-start, $align: center, $gap: 0, $direction: row) {
+  display: flex;
+  flex-direction: $direction;
+  justify-content: $justify;
+  align-items: $align;
+  gap: $gap;
+}
+
+@mixin grid($columns: 1, $gap: 0) {
+  display: grid;
+  grid-template-columns: repeat($columns, minmax(0, 1fr));
+  gap: $gap;
+}
+
+@mixin scrollbar($thumb: vars.$gray-400, $track: transparent) {
+  scrollbar-width: thin;
+  scrollbar-color: $thumb $track;
+}
+
+@mixin focusVisible($color: currentColor) {
+  &:focus-visible {
+    outline: 2px solid $color;
+    outline-offset: 3px;
+  }
+}
+
+@mixin hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @content;
+    }
+  }
+}

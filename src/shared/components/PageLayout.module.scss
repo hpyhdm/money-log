@@ -1,0 +1,41 @@
+.container {
+  min-height: 100svh;
+  max-width: $content-width;
+  padding-top: $header-height;
+  border-right: $divider;
+}
+
+.header {
+  @include flex(space-between, center, 1rem);
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  height: $header-height;
+  padding-inline: $padding-x;
+  background: rgb(255 255 255 / 40%);
+  backdrop-filter: blur(10px);
+  border-bottom: $divider;
+
+  h1, .actions {
+    @include fontSize(16);
+  }
+
+  h1 {
+    color: $color-strong;
+  }
+}
+
+.actions {
+  @include flex(flex-start, center, $padding-x);
+
+  button {
+    min-height: $header-height;
+    @include hover {
+      text-decoration: underline;
+    }
+  }
+}
+
+.content {
+  padding: $padding-y $padding-x;
+}

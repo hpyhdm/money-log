@@ -1,0 +1,78 @@
+@use 'variables' as vars;
+@use 'mixins' as mix;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body, p, h1, h2, h3, h4, h5, h6,
+ul, ol, li, dl, dt, dd, table, th, td,
+form, fieldset, legend, input, textarea, button, select {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: vars.$background;
+  color: vars.$text;
+  font-family: vars.$font-family;
+  letter-spacing: -0.02em;
+  @include mix.fontSize(vars.$font-size-body, 21);
+  @include mix.wordBreak;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+}
+
+ul, ol {
+  list-style: none;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  border-spacing: 0;
+}
+
+button, input, select, textarea {
+  font: inherit;
+  color: inherit;
+}
+
+input, select, textarea {
+  @include mix.fontSize(vars.$font-size-body, 21);
+}
+
+button {
+  background: none;
+  border: 0;
+  cursor: pointer;
+
+  &:disabled {
+    cursor: not-allowed;
+  }
+}
+
+textarea {
+  resize: vertical;
+}
+
+:where(a, button, input, select, textarea, summary) {
+  @include mix.focusVisible;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  @include mix.hover {
+    text-decoration: underline;
+  }
+}

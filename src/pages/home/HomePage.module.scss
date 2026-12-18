@@ -1,0 +1,76 @@
+.intro {
+  @include flex(space-between, flex-start, 0.5rem);
+  padding-bottom: 0.5rem;
+  margin-bottom: $padding-y;
+  border-bottom: 1px dotted $gray-200;
+
+  p {
+    @include fontSize($font-size-body);
+    line-height: 1.8;
+  }
+
+  strong {
+    display: block;
+  }
+
+  span {
+    @include fontSize(12);
+    line-height: 1.8;
+    flex-shrink: 0;
+  }
+
+  @include media($until: mobile) {
+    flex-direction: column;
+    gap: 0;
+  }
+}
+
+.group {
+  & + & {
+    margin-top: $padding-y;
+  }
+
+  h2 {
+    @include fontSize(13);
+    color: $color-strong;
+    font-weight: 600;
+    padding-bottom: 0.5rem;
+    margin-bottom: 0.25rem;
+    border-bottom: $divider;
+  }
+
+  .toggle {
+    @include flex(space-between, center, 0.5rem);
+    @include fontSize(15);
+    width: 100%;
+    padding-block: 0.25rem;
+    text-align: left;
+
+    small {
+      flex-shrink: 0;
+      font-size: 0.8em;
+    }
+
+    @include hover {
+      text-decoration: underline;
+    }
+
+    &[aria-expanded='true'] {
+      color: $color-strong;
+      font-weight: 600;
+    }
+
+    @media (pointer: coarse) {
+      min-height: 44px;
+    }
+  }
+
+  .description {
+    @include fontSize($font-size-body, 22);
+    padding: 0.25rem 0 0.75rem 1.625rem;
+
+    small {
+      display: block;
+    }
+  }
+}
